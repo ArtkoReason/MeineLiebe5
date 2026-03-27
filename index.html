@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>С Днём Рождения ❤️</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="hearts"></div>
+
+<div class="container">
+
+    <h1>💖 С Днём Рождения, Любимая 💖</h1>
+
+    <p class="message">
+        Ты — самое лучшее, что случилось со мной ❤️  
+        Спасибо тебе за всё, я тебя очень люблю 💕
+    </p>
+
+    <button onclick="showSurprise()">Нажми сюда 🎁</button>
+
+    <div id="surprise" class="hidden">
+        <p>
+            Ты делаешь мою жизнь ярче каждый день ✨  
+            Я безумно счастлив, что ты у меня есть 💖  
+            С днём рождения тебя, моя любовь 💕
+        </p>
+    </div>
+
+</div>
+
+<!-- 📸 Галерея -->
+<div class="gallery">
+
+    <h2>📸 Наши воспоминания</h2>
+
+    <div class="photo">
+        <img src="photo1.jpg" alt="photo1">
+        <p>Помнишь этот день? Это было невероятно ❤️</p>
+    </div>
+
+    <div class="photo">
+        <img src="photo2.jpg" alt="photo2">
+        <p>Здесь я понял, насколько ты для меня важна 💕</p>
+    </div>
+
+    <div class="photo">
+        <img src="photo3.jpg" alt="photo3">
+        <p>Самые тёплые воспоминания с тобой ✨</p>
+    </div>
+
+</div>
+
+<script>
+function showSurprise() {
+    document.getElementById("surprise").style.display = "block";
+}
+
+/* 💗 Сердечки */
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "💖";
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (Math.random() * 20 + 10) + "px";
+    heart.style.animationDuration = (Math.random() * 3 + 2) + "s";
+
+    document.querySelector(".hearts").appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 5000);
+}
+
+setInterval(createHeart, 300);
+
+/* ✨ Звёздочки */
+function createStar() {
+    const star = document.createElement("div");
+    star.classList.add("star");
+
+    star.style.left = Math.random() * 100 + "vw";
+    star.style.top = Math.random() * 100 + "vh";
+    star.style.width = star.style.height = (Math.random() * 3 + 2) + "px";
+    star.style.animationDuration = (Math.random() * 2 + 1) + "s";
+
+    document.querySelector(".hearts").appendChild(star);
+
+    setTimeout(() => {
+        star.remove();
+    }, 4000);
+}
+
+setInterval(createStar, 500);
+
+/* ✨ Волшебные частицы */
+function createParticle() {
+    const p = document.createElement("div");
+    p.classList.add("particle");
+    p.style.left = Math.random() * 100 + "vw";
+    p.style.top = Math.random() * 100 + "vh";
+    p.style.width = p.style.height = Math.random() * 3 + 1 + "px";
+    document.querySelector(".hearts").appendChild(p);
+    setTimeout(() => p.remove(), 4000);
+}
+
+setInterval(createParticle, 200);
+</script>
+
+</body>
+</html>

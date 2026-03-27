@@ -1,0 +1,203 @@
+/* Сброс */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Фон с градиентной анимацией 🌈 */
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #ff9a9e, #a18cd1, #fbc2eb, #a6c1ee);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+    color: white;
+    text-align: center;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+
+    padding: 20px;
+}
+
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Контент */
+.container {
+    max-width: 500px;
+    width: 100%;
+    margin-top: 40px;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeIn 2s forwards;
+}
+
+@keyframes fadeIn {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Заголовок */
+h1 {
+    font-size: 8vw;
+    margin-bottom: 20px;
+}
+
+/* Текст */
+.message {
+    font-size: 5vw;
+    margin-bottom: 25px;
+    line-height: 1.4;
+}
+
+/* Кнопка */
+button {
+    padding: 15px 25px;
+    font-size: 5vw;
+    border: none;
+    border-radius: 12px;
+    background: white;
+    color: #333;
+    cursor: pointer;
+    transition: 0.3s;
+    width: 80%;
+    max-width: 280px;
+
+    animation: pulse 2s infinite;
+}
+
+button:hover {
+    transform: scale(1.1);
+    background: #ffe4e6;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+/* Сюрприз */
+.hidden {
+    display: none;
+    margin-top: 20px;
+    font-size: 5vw;
+}
+
+/* 📸 Галерея */
+.gallery {
+    width: 100%;
+    max-width: 600px;
+    margin-top: 50px;
+    text-align: center;
+    animation: fadeIn 2s forwards;
+}
+
+.gallery h2 {
+    margin-bottom: 20px;
+    font-size: 6vw;
+}
+
+.photo {
+    margin-bottom: 30px;
+}
+
+.photo img {
+    width: 100%;
+    border-radius: 15px;
+    margin-bottom: 10px;
+}
+
+.photo p {
+    font-size: 4.5vw;
+    line-height: 1.4;
+}
+
+/* ПК версия */
+@media (min-width: 768px) {
+    h1 {
+        font-size: 36px;
+    }
+
+    .message {
+        font-size: 18px;
+    }
+
+    button {
+        font-size: 18px;
+    }
+
+    .hidden {
+        font-size: 20px;
+    }
+
+    .gallery h2 {
+        font-size: 28px;
+    }
+
+    .photo p {
+        font-size: 16px;
+    }
+}
+
+/* 💗 Сердечки */
+.hearts {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.heart {
+    position: absolute;
+    top: -10px;
+    color: #ff4d6d;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(100vh);
+    }
+}
+
+/* ✨ Звёздочки */
+.star {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    background: white;
+    border-radius: 50%;
+    opacity: 0.8;
+    animation: twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle {
+    from { opacity: 0.2; transform: scale(0.5); }
+    to { opacity: 1; transform: scale(1.2); }
+}
+
+/* ✨ Волшебные частицы */
+.particle {
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+    opacity: 0.6;
+    animation: sparkle 2s infinite alternate;
+}
+
+@keyframes sparkle {
+    from { transform: scale(0.5); opacity: 0.2; }
+    to { transform: scale(1.2); opacity: 1; }
+}
